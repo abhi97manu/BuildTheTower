@@ -17,11 +17,25 @@ function App() {
   );
 
   const [MousePos , setMousePos] = useState({x:0, y:0}) 
-
+//console.log("Grid State: ", grid[8][3].Bcolor)
 //Varialbes
   let cellIsSelected = false;
   
-
+ let House2 = [{
+  value: "1",
+  Bcolor: "red"
+ },
+{value: "1",
+  Bcolor: "red"
+},
+{
+  value: "1",
+  Bcolor: "red"
+},
+{
+  value: "1",
+  Bcolor: "red"
+}]
 
 
   //UseEffects
@@ -42,8 +56,10 @@ function App() {
        
         SetGrid(prevGrid => {
           const newGrid = prevGrid.map(row => [...row]);
-          newGrid[row][col].value = "1";
-          newGrid[row][col].Bcolor = "black";
+          // newGrid[row][col].value = "1";
+          // newGrid[row][col].Bcolor = "black";
+          newGrid[row].splice(col, 4, ...House2);
+
          // console.log("grid:" + newGrid[row][col].Bcolor);
           return newGrid;
         }
